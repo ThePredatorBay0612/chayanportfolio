@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chayan-portfolio
+    runtime: node
+    repo: https://github.com/ThePredatorBay0612/chayanportfolio.git
+    branch: main
+    plan: free
+    region: ohio
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm run build
+    startCommand: pnpm run start
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
