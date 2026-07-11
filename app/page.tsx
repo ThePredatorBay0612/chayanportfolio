@@ -55,6 +55,57 @@ const capabilities = [
   },
 ];
 
+const articles = [
+  {
+    type: "AI & app development",
+    date: "Jun 2023",
+    title: "How Flutter and ChatGPT Will Change App Development",
+    copy: "An early look at how generative AI and cross-platform development can combine to accelerate product delivery and unlock new user experiences.",
+    href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development",
+    featured: true,
+  },
+  {
+    type: "Partnership strategy",
+    date: "Apr 2023",
+    title: "What Are the Advantages of GeekyAnts Being Vercel Partners?",
+    copy: "A commercial view of how platform partnerships can strengthen credibility, delivery capability, and speed to market.",
+    href: "https://geekyants.com/blog/what-are-the-advantages-of-geekyants-being-vercel-partners",
+    featured: false,
+  },
+  {
+    type: "Digital transformation",
+    date: "Nov 2022",
+    title: "Build and Automate with GeekyAnts",
+    copy: "A practical exploration of workflow automation, its organizational value, and the challenges of scaling it effectively.",
+    href: "https://geekyants.com/blog/build-and-automate-with-geekyants",
+    featured: false,
+  },
+];
+
+const caseStudies = [
+  {
+    number: "01",
+    label: "Product launch",
+    title: "From positioning to 50K+ downloads",
+    copy: "Defined the name, pricing, positioning, product requirements, and GTM plan for a new payments app that generated ~CAD 1.5M+ in revenue.",
+    result: "50K+ downloads",
+  },
+  {
+    number: "02",
+    label: "Enterprise GTM",
+    title: "Building a North American growth engine",
+    copy: "Combined LinkedIn, Google Ads, content, and website positioning to open the US F&B market and help win 10+ hospitality engagements.",
+    result: "10+ US wins",
+  },
+  {
+    number: "03",
+    label: "Market expansion",
+    title: "Validating Singapore before scaling",
+    copy: "Tested fee-collection pain points across 20 school opportunities and developed a higher-ticket pricing and go-to-market model.",
+    result: "20 opportunities",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -63,6 +114,7 @@ export default function Home() {
         <div className="navLinks">
           <a href="#work">Work</a>
           <a href="#capabilities">Capabilities</a>
+          <a href="#insights">Insights</a>
           <a href="#about">About</a>
         </div>
         <a className="navCta" href="mailto:c.mba2027@ivey.ca">Let&apos;s talk</a>
@@ -128,6 +180,48 @@ export default function Home() {
               <ul>
                 {role.points.map((point) => <li key={point}>{point}</li>)}
               </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section insightsSection" id="insights">
+        <div className="sectionHead splitHead insightsHead">
+          <div>
+            <p className="sectionLabel">Writing & case studies</p>
+            <h2>Ideas in public.<br /><em>Impact in practice.</em></h2>
+          </div>
+          <p className="sideNote">Published thinking on technology and growth, paired with a closer look at how I turn strategy into measurable commercial outcomes.</p>
+        </div>
+
+        <div className="articleGrid">
+          {articles.map((article) => (
+            <a
+              className={`articleCard${article.featured ? " featuredArticle" : ""}`}
+              href={article.href}
+              target="_blank"
+              rel="noreferrer"
+              key={article.title}
+            >
+              <div className="articleMeta"><span>{article.type}</span><span>{article.date}</span></div>
+              <h3>{article.title}</h3>
+              <p>{article.copy}</p>
+              <span className="articleLink">Read article <b>↗</b></span>
+            </a>
+          ))}
+        </div>
+
+        <div className="caseStudyHeader">
+          <p className="sectionLabel">Selected case studies</p>
+          <p>Problem framing, decisive execution, and the result that followed.</p>
+        </div>
+        <div className="caseStudyGrid">
+          {caseStudies.map((study) => (
+            <article className="caseStudyCard" key={study.title}>
+              <div className="caseStudyMeta"><span>{study.number}</span><span>{study.label}</span></div>
+              <h3>{study.title}</h3>
+              <p>{study.copy}</p>
+              <strong>{study.result}</strong>
             </article>
           ))}
         </div>
