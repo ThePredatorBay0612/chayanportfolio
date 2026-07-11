@@ -7,9 +7,9 @@ const chapters = [
 ];
 
 const articles = [
-  { title: "How Flutter and ChatGPT Will Change App Development", topic: "AI × product", href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development" },
-  { title: "The Advantages of GeekyAnts Being Vercel Partners", topic: "Partnerships", href: "https://geekyants.com/blog/what-are-the-advantages-of-geekyants-being-vercel-partners" },
-  { title: "Build and Automate with GeekyAnts", topic: "Automation", href: "https://geekyants.com/blog/build-and-automate-with-geekyants" },
+  { title: "How Flutter and ChatGPT Will Change App Development", topic: "AI × product", image: "/blog-flutter-chatgpt.png", href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development" },
+  { title: "The Advantages of GeekyAnts Being Vercel Partners", topic: "Partnerships", image: "/blog-vercel.png", href: "https://geekyants.com/blog/what-are-the-advantages-of-geekyants-being-vercel-partners" },
+  { title: "Build and Automate with GeekyAnts", topic: "Automation", image: "/blog-automation.png", href: "https://geekyants.com/blog/build-and-automate-with-geekyants" },
 ];
 
 export default function Home() {
@@ -88,23 +88,29 @@ export default function Home() {
         </article>
 
         <article className="feature websiteFeature reveal">
-          <div>
+          <div className="websiteCopy">
             <p className="featureTag">02 · SEO &amp; copywriting · GeekyAnts</p>
             <h3>A technical brand,<br />made easier to find.</h3>
-          </div>
-          <div className="featureSide">
             <p>I worked on the SEO and copy that helped GeekyAnts explain complex engineering services with more clarity — connecting expertise to commercial intent.</p>
             <a className="arrowLink" href="https://geekyants.com/" target="_blank" rel="noreferrer">Explore the website <span>↗</span></a>
           </div>
+          <a className="websiteVisual" href="https://geekyants.com/" target="_blank" rel="noreferrer" aria-label="Visit the GeekyAnts website">
+            <img src="/geekyants-website.jpg" alt="GeekyAnts website preview" />
+            <span className="floatBadge badgeSeo">SEO</span>
+            <span className="floatBadge badgeCopy">COPY</span>
+            <span className="visualArrow">↗</span>
+          </a>
         </article>
 
         <div className="films reveal">
           <div className="filmsTitle"><p className="label">Campaign films</p><h3>Stories I helped write.</h3></div>
           <a className="film" href="https://www.linkedin.com/posts/jodopay_feecollection-school-education-activity-7354082433278857216-n3js" target="_blank" rel="noreferrer">
-            <span className="play">▶</span><div><small>Jodo Flex</small><h4>Solving the school fee payment chaos</h4></div><b>↗</b>
+            <span className="filmMedia"><img src="/jodo-flex-film.jpg" alt="Jodo Flex campaign film preview" /><i className="play">▶</i></span>
+            <div className="filmCopy"><small>Jodo Flex</small><h4>Solving the school fee payment chaos</h4><b>Watch film ↗</b></div>
           </a>
           <a className="film" href="https://in.linkedin.com/posts/geekyants-india-pvt-ltd_whats-it-like-to-be-a-geek-geekyants-activity-6954804100194529281-W4_1" target="_blank" rel="noreferrer">
-            <span className="play">▶</span><div><small>GeekyAnts</small><h4>What’s it like to be a Geek?</h4></div><b>↗</b>
+            <span className="filmMedia geekFilm"><img src="/geekyants-website.jpg" alt="GeekyAnts brand film preview" /><i className="play">▶</i><i className="filmWord">GEEK</i></span>
+            <div className="filmCopy"><small>GeekyAnts</small><h4>What’s it like to be a Geek?</h4><b>Watch film ↗</b></div>
           </a>
         </div>
       </section>
@@ -121,10 +127,11 @@ export default function Home() {
 
       <section className="section writing" id="writing">
         <div className="sectionIntro compact reveal"><p className="label">Published thinking</p><h2>Writing is how I<br /><em>make sense of change.</em></h2></div>
-        <div className="articleList">
+        <div className="articleGrid">
           {articles.map((article, index) => (
             <a className="article reveal" href={article.href} target="_blank" rel="noreferrer" key={article.title}>
-              <span>0{index + 1}</span><small>{article.topic}</small><h3>{article.title}</h3><b>↗</b>
+              <span className="articleMedia"><img src={article.image} alt="" /><i>0{index + 1}</i><b>↗</b></span>
+              <small>{article.topic}</small><h3>{article.title}</h3><strong>Read article ↗</strong>
             </a>
           ))}
         </div>
@@ -133,6 +140,7 @@ export default function Home() {
       <section className="impact" id="impact">
         <div className="impactCopy reveal"><p className="label">Beyond the job</p><h2>Growth should leave<br /><em>something good behind.</em></h2></div>
         <a className="impactCard reveal" href="https://www.instagram.com/sochgroup/" target="_blank" rel="noreferrer">
+          <span className="impactIcon" aria-hidden="true">☘</span>
           <span>SOCH · Jaipur</span><strong>10,000+</strong><h3>trees planted</h3><p>Led a student social-impact group organizing environmental and fundraising initiatives.</p><b>See the work on Instagram ↗</b>
         </a>
       </section>
