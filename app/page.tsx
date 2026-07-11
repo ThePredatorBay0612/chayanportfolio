@@ -81,26 +81,30 @@ export default function Home() {
         <div className="sectionIntro reveal">
           <p className="label">The road so far</p>
           <h2>From words to code<br />to <em>commercial growth.</em></h2>
-          <p>One continuous journey across engineering, content, GTM, product and strategy. Hover to pause or scroll sideways to explore.</p>
+          <p>One continuous journey across engineering, content, GTM, product and strategy — with a new skill added at every turn.</p>
         </div>
         <div className="roadmap reveal" aria-label="Career roadmap from 2013 to 2027">
-          <div className="roadmapHeader"><span>2013</span><i /><b>Today</b></div>
-          <div className="roadmapViewport" tabIndex={0} aria-label="Scrollable career milestones">
-            <div className="roadmapTrack">
-              {milestones.map((milestone, index) => (
-                <article className="milestone" key={milestone.period}>
-                  <span className="roadNode"><i>{milestone.icon}</i><b>0{index + 1}</b></span>
-                  <div className="milestoneCard">
-                    <div className="milestoneMeta"><span>{milestone.type}</span><time>{milestone.period}</time></div>
-                    <h3>{milestone.title}</h3><h4>{milestone.company}</h4><p>{milestone.copy}</p>
-                    <div className="roadStats">{milestone.stats.map((stat) => <strong key={stat}>{stat}</strong>)}</div>
-                    <div className="roadSkills">{milestone.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="roadScenery" aria-hidden="true">
+            <i className="hill hillOne" /><i className="hill hillTwo" /><i className="hill hillThree" />
+            <span className="roadSun" /><span className="finishPeak">▲<b>2027</b></span>
+            <div className="roadPath"><i /><i /><i /><i /><i /></div>
           </div>
-          <div className="roadmapHint"><span>← Drag or scroll →</span><b>2013 · 2017 · 2021 · 2022 · 2025 · 2026</b></div>
+          <div className="compactMilestones">
+            {milestones.map((milestone, index) => (
+              <article className={`milestone step${index + 1}`} key={milestone.period}>
+                <span className="roadNode"><i>{milestone.icon}</i><b>0{index + 1}</b></span>
+                <div className="milestoneCard">
+                  <div className="milestoneMeta"><span>{milestone.type}</span><time>{milestone.period}</time></div>
+                  <h3>{milestone.title}</h3><h4>{milestone.company}</h4><p>{milestone.copy}</p>
+                  <div className="roadStats">{milestone.stats.map((stat) => <strong key={stat}>{stat}</strong>)}</div>
+                  <div className="roadSkills">{milestone.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="roadmapSummary">
+            <span><b>4+</b> years across functions</span><span><b>200%</b> pipeline growth</span><span><b>100K+</b> current Collect downloads</span>
+          </div>
         </div>
       </section>
 
