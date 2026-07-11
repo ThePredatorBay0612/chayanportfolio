@@ -6,21 +6,15 @@ import "./globals.css";
 const sans = DM_Sans({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400" });
 
-const title = "Chayan — Strategy, Growth & Product";
-const description = "MBA candidate at Ivey turning market insight into momentum across strategy, growth, product, and go-to-market.";
+const title = "Chayan D. — Strategy, Product & Growth";
+const description = "Ivey MBA candidate and multidisciplinary growth builder working across product launches, go-to-market strategy, SEO and storytelling.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const image = `${protocol}://${host}/og.png`;
-
-  return {
-    title,
-    description,
-    openGraph: { title, description, type: "website", images: [{ url: image, width: 1536, height: 1024, alt: "Chayan — Strategy, Growth & Product" }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-  };
+  return { title, description, openGraph: { title, description, type: "website", images: [{ url: image, width: 1536, height: 1024, alt: title }] }, twitter: { card: "summary_large_image", title, description, images: [image] } };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,277 +1,149 @@
-const roles = [
-  {
-    period: "2025 — 2026",
-    title: "Product, Strategy & Marketing Manager",
-    company: "JODO",
-    location: "Bangalore, India",
-    points: [
-      "Built new acquisition channels across education segments, helping grow revenue from ~CAD 2.2M to ~CAD 3.9M.",
-      "Led a payments app from positioning and pricing through launch, reaching 50,000+ downloads and ~CAD 1.5M+ in revenue.",
-      "Validated Singapore expansion across 20 school opportunities and designed a higher-ticket go-to-market model.",
-      "Digitized a manual KYC workflow to remove a five-hour merchant onboarding delay and improve activation.",
-    ],
-  },
-  {
-    period: "2022 — 2024",
-    title: "Growth & Marketing Specialist",
-    company: "GeekyAnts",
-    location: "Bangalore, India",
-    points: [
-      "Expanded from technical content into SEO, demand generation, and enterprise GTM within two years.",
-      "Partnered across leadership, product, and engineering to increase qualified pipeline by 200% while reducing acquisition cost by 15%.",
-      "Built North American outreach that helped win 10+ US hospitality product engagements.",
-      "Created 100+ technical and SEO articles, including a trend-led piece that generated 100+ SQLs and two client conversions.",
-    ],
-  },
-  {
-    period: "2021 — 2022",
-    title: "Software Engineer",
-    company: "LTIMindtree",
-    location: "India",
-    points: [
-      "Built enterprise web applications and backend systems for a large US client using AEM, Linux shell, and Azure in Agile teams.",
-    ],
-  },
-];
-
-const capabilities = [
-  {
-    number: "01",
-    title: "Growth strategy",
-    copy: "Finding the market, channel, and message combinations that turn ambiguity into repeatable growth.",
-    tags: ["Market expansion", "Demand generation", "Partnerships"],
-  },
-  {
-    number: "02",
-    title: "Product & GTM",
-    copy: "Connecting customer insight, product decisions, pricing, and launch execution into one commercial story.",
-    tags: ["Positioning", "Pricing", "Product launches"],
-  },
-  {
-    number: "03",
-    title: "Data & systems",
-    copy: "Using analytics and technical fluency to diagnose friction, prioritize action, and measure what moved.",
-    tags: ["Power BI", "Google Analytics", "Python & SQL"],
-  },
+const chapters = [
+  { year: "2013", title: "Words won early", copy: "East Zone Winner at the HDFC Life Spell Bee — India Spells 2013." },
+  { year: "2021", title: "Built the technical base", copy: "Started in software engineering, learning how digital products actually get made." },
+  { year: "2022–24", title: "Found growth", copy: "Moved into SEO, copywriting and enterprise GTM at GeekyAnts — and grew qualified pipeline by 200%." },
+  { year: "Sep 2025", title: "Launched a product", copy: "Helped take Collect from positioning and pricing to market at Jodo." },
+  { year: "2026", title: "The next chapter", copy: "MBA candidate at Ivey, bringing product, growth and storytelling into one toolkit." },
 ];
 
 const articles = [
-  {
-    type: "AI & app development",
-    date: "Jun 2023",
-    title: "How Flutter and ChatGPT Will Change App Development",
-    copy: "An early look at how generative AI and cross-platform development can combine to accelerate product delivery and unlock new user experiences.",
-    href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development",
-    featured: true,
-  },
-  {
-    type: "Partnership strategy",
-    date: "Apr 2023",
-    title: "What Are the Advantages of GeekyAnts Being Vercel Partners?",
-    copy: "A commercial view of how platform partnerships can strengthen credibility, delivery capability, and speed to market.",
-    href: "https://geekyants.com/blog/what-are-the-advantages-of-geekyants-being-vercel-partners",
-    featured: false,
-  },
-  {
-    type: "Digital transformation",
-    date: "Nov 2022",
-    title: "Build and Automate with GeekyAnts",
-    copy: "A practical exploration of workflow automation, its organizational value, and the challenges of scaling it effectively.",
-    href: "https://geekyants.com/blog/build-and-automate-with-geekyants",
-    featured: false,
-  },
-];
-
-const caseStudies = [
-  {
-    number: "01",
-    label: "Product launch",
-    title: "From positioning to 50K+ downloads",
-    copy: "Defined the name, pricing, positioning, product requirements, and GTM plan for a new payments app that generated ~CAD 1.5M+ in revenue.",
-    result: "50K+ downloads",
-  },
-  {
-    number: "02",
-    label: "Enterprise GTM",
-    title: "Building a North American growth engine",
-    copy: "Combined LinkedIn, Google Ads, content, and website positioning to open the US F&B market and help win 10+ hospitality engagements.",
-    result: "10+ US wins",
-  },
-  {
-    number: "03",
-    label: "Market expansion",
-    title: "Validating Singapore before scaling",
-    copy: "Tested fee-collection pain points across 20 school opportunities and developed a higher-ticket pricing and go-to-market model.",
-    result: "20 opportunities",
-  },
+  { title: "How Flutter and ChatGPT Will Change App Development", topic: "AI × product", href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development" },
+  { title: "The Advantages of GeekyAnts Being Vercel Partners", topic: "Partnerships", href: "https://geekyants.com/blog/what-are-the-advantages-of-geekyants-being-vercel-partners" },
+  { title: "Build and Automate with GeekyAnts", topic: "Automation", href: "https://geekyants.com/blog/build-and-automate-with-geekyants" },
 ];
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
       <nav className="nav" aria-label="Primary navigation">
-        <a className="monogram" href="#top" aria-label="Chayan, home">C<span>.</span></a>
+        <a className="mark" href="#top" aria-label="Chayan, home">CD</a>
         <div className="navLinks">
-          <a href="#work">Work</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#insights">Insights</a>
-          <a href="#about">About</a>
+          <a href="#story">Story</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#impact">Impact</a>
         </div>
-        <a className="navCta" href="mailto:c.mba2027@ivey.ca">Let&apos;s talk</a>
+        <a className="navButton" href="mailto:c.mba2027@ivey.ca">Say hello <span>↗</span></a>
       </nav>
 
-      <section className="hero" id="top">
-        <div className="eyebrow"><span /> Strategy · Growth · Product</div>
-        <h1>I turn market<br />insight into <em>momentum.</em></h1>
-        <div className="heroBottom">
-          <p className="heroIntro">
-            MBA candidate at Ivey with 4+ years of experience building growth channels,
-            launching products, and shaping go-to-market strategy across fintech and technology.
-          </p>
+      <section className="hero">
+        <div className="heroGlow glowOne" /><div className="heroGlow glowTwo" />
+        <div className="heroCopy reveal">
+          <p className="kicker"><span /> Strategy · Product · Storytelling</p>
+          <h1>I build, launch<br />&amp; <em>grow things.</em></h1>
+          <p className="intro">I’m Chayan — an Ivey MBA candidate who has moved from engineering to growth to product, turning sharp ideas into work people notice and results businesses can measure.</p>
           <div className="heroActions">
-            <a className="button primary" href="#work">Explore my work <span>↓</span></a>
-            <a className="button textButton" href="/Chayan_Resume.pdf" target="_blank">View résumé ↗</a>
+            <a className="button light" href="#work">See what I’ve built <span>↓</span></a>
+            <a className="textLink" href="/Chayan_Resume.pdf" target="_blank">Résumé ↗</a>
           </div>
         </div>
-        <div className="heroRule" />
-        <div className="proofGrid" aria-label="Career highlights">
-          <div><strong>200%</strong><span>Qualified pipeline growth</span></div>
-          <div><strong>50K+</strong><span>Product downloads</span></div>
-          <div><strong>~$3.9M</strong><span>Revenue scale achieved</span></div>
-          <div><strong>10+</strong><span>US engagements won</span></div>
+        <div className="portraitWrap reveal">
+          <div className="orbit orbitOne" /><div className="orbit orbitTwo" />
+          <img src="/chayan-profile.jpg" alt="Chayan D." />
+          <p className="photoNote">From engineer<br />to growth builder</p>
         </div>
       </section>
 
-      <section className="section darkSection" id="capabilities">
-        <div className="sectionHead">
-          <p className="sectionLabel">What I bring</p>
-          <h2>Commercial thinking.<br /><em>Technical fluency.</em></h2>
+      <div className="proofStrip" aria-label="Selected outcomes">
+        <div className="marquee">
+          <span><b>200%</b> qualified pipeline growth</span><i>✦</i>
+          <span><b>100K+</b> Collect downloads</span><i>✦</i>
+          <span><b>~CAD 3.9M</b> revenue scale</span><i>✦</i>
+          <span><b>10+</b> US engagements</span><i>✦</i>
+          <span aria-hidden="true"><b>200%</b> qualified pipeline growth</span><i aria-hidden="true">✦</i>
+          <span aria-hidden="true"><b>100K+</b> Collect downloads</span><i aria-hidden="true">✦</i>
         </div>
-        <div className="capabilityGrid">
-          {capabilities.map((capability) => (
-            <article className="capabilityCard" key={capability.title}>
-              <span className="cardNumber">{capability.number}</span>
-              <h3>{capability.title}</h3>
-              <p>{capability.copy}</p>
-              <div className="tagList">
-                {capability.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
+      </div>
+
+      <section className="section story" id="story">
+        <div className="sectionIntro reveal">
+          <p className="label">The story so far</p>
+          <h2>Not a straight line.<br /><em>A useful one.</em></h2>
+          <p>Each chapter added a new way to solve problems: code, customers, words, markets and teams.</p>
+        </div>
+        <div className="chapterList">
+          {chapters.map((chapter, index) => (
+            <article className="chapter reveal" key={chapter.year}>
+              <span className="chapterNumber">0{index + 1}</span><strong>{chapter.year}</strong>
+              <div><h3>{chapter.title}</h3><p>{chapter.copy}</p></div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section workSection" id="work">
-        <div className="sectionHead splitHead">
-          <div>
-            <p className="sectionLabel">Selected experience</p>
-            <h2>Building at the edge<br />of <em>growth.</em></h2>
-          </div>
-          <p className="sideNote">A career spanning product, marketing, strategy, and engineering — with measurable outcomes at every step.</p>
+      <section className="section work" id="work">
+        <div className="sectionIntro reveal">
+          <p className="label">Selected work</p>
+          <h2>Ideas are nice.<br /><em>Shipping is better.</em></h2>
         </div>
-        <div className="timeline">
-          {roles.map((role) => (
-            <article className="role" key={role.company}>
-              <p className="rolePeriod">{role.period}</p>
-              <div className="roleIdentity">
-                <h3>{role.title}</h3>
-                <p>{role.company} <span>·</span> {role.location}</p>
-              </div>
-              <ul>
-                {role.points.map((point) => <li key={point}>{point}</li>)}
-              </ul>
-            </article>
-          ))}
+
+        <article className="feature featureProduct reveal">
+          <div className="featureCopy">
+            <p className="featureTag">01 · Product launch · Jodo</p>
+            <h3>Collect</h3>
+            <p className="featureLead">A payments product taken from positioning, pricing and product requirements through a September 2025 go-to-market launch.</p>
+            <div className="miniProof"><span><b>100K+</b> downloads</span><span><b>~CAD 1.5M+</b> revenue</span></div>
+            <a className="button blue" href="https://play.google.com/store/apps/details?id=in.jodo.collect.collect&hl=en_IN" target="_blank" rel="noreferrer">View on Google Play <span>↗</span></a>
+          </div>
+          <div className="videoShell">
+            <iframe src="https://www.youtube.com/embed/fMPwDYD2n1E" title="Collect by Jodo product film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          </div>
+        </article>
+
+        <article className="feature websiteFeature reveal">
+          <div>
+            <p className="featureTag">02 · SEO &amp; copywriting · GeekyAnts</p>
+            <h3>A technical brand,<br />made easier to find.</h3>
+          </div>
+          <div className="featureSide">
+            <p>I worked on the SEO and copy that helped GeekyAnts explain complex engineering services with more clarity — connecting expertise to commercial intent.</p>
+            <a className="arrowLink" href="https://geekyants.com/" target="_blank" rel="noreferrer">Explore the website <span>↗</span></a>
+          </div>
+        </article>
+
+        <div className="films reveal">
+          <div className="filmsTitle"><p className="label">Campaign films</p><h3>Stories I helped write.</h3></div>
+          <a className="film" href="https://www.linkedin.com/posts/jodopay_feecollection-school-education-activity-7354082433278857216-n3js" target="_blank" rel="noreferrer">
+            <span className="play">▶</span><div><small>Jodo Flex</small><h4>Solving the school fee payment chaos</h4></div><b>↗</b>
+          </a>
+          <a className="film" href="https://in.linkedin.com/posts/geekyants-india-pvt-ltd_whats-it-like-to-be-a-geek-geekyants-activity-6954804100194529281-W4_1" target="_blank" rel="noreferrer">
+            <span className="play">▶</span><div><small>GeekyAnts</small><h4>What’s it like to be a Geek?</h4></div><b>↗</b>
+          </a>
         </div>
       </section>
 
-      <section className="section insightsSection" id="insights">
-        <div className="sectionHead splitHead insightsHead">
-          <div>
-            <p className="sectionLabel">Writing & case studies</p>
-            <h2>Ideas in public.<br /><em>Impact in practice.</em></h2>
-          </div>
-          <p className="sideNote">Published thinking on technology and growth, paired with a closer look at how I turn strategy into measurable commercial outcomes.</p>
+      <section className="bee" aria-label="HDFC Life Spell Bee achievement">
+        <div className="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+        <div className="beeCopy reveal">
+          <p className="label">A formative win</p><p className="year">2013</p>
+          <h2>East Zone Winner.<br /><em>HDFC Life Spell Bee.</em></h2>
+          <p>Before writing campaigns and product stories, I was already fascinated by words. Winning the East Zone of India Spells became an early proof that curiosity compounds.</p>
+          <a className="arrowLink pale" href="https://www.linkedin.com/in/chayan-d-269b48176/" target="_blank" rel="noreferrer">See the achievement <span>↗</span></a>
         </div>
+      </section>
 
-        <div className="articleGrid">
-          {articles.map((article) => (
-            <a
-              className={`articleCard${article.featured ? " featuredArticle" : ""}`}
-              href={article.href}
-              target="_blank"
-              rel="noreferrer"
-              key={article.title}
-            >
-              <div className="articleMeta"><span>{article.type}</span><span>{article.date}</span></div>
-              <h3>{article.title}</h3>
-              <p>{article.copy}</p>
-              <span className="articleLink">Read article <b>↗</b></span>
+      <section className="section writing" id="writing">
+        <div className="sectionIntro compact reveal"><p className="label">Published thinking</p><h2>Writing is how I<br /><em>make sense of change.</em></h2></div>
+        <div className="articleList">
+          {articles.map((article, index) => (
+            <a className="article reveal" href={article.href} target="_blank" rel="noreferrer" key={article.title}>
+              <span>0{index + 1}</span><small>{article.topic}</small><h3>{article.title}</h3><b>↗</b>
             </a>
           ))}
         </div>
-
-        <div className="caseStudyHeader">
-          <p className="sectionLabel">Selected case studies</p>
-          <p>Problem framing, decisive execution, and the result that followed.</p>
-        </div>
-        <div className="caseStudyGrid">
-          {caseStudies.map((study) => (
-            <article className="caseStudyCard" key={study.title}>
-              <div className="caseStudyMeta"><span>{study.number}</span><span>{study.label}</span></div>
-              <h3>{study.title}</h3>
-              <p>{study.copy}</p>
-              <strong>{study.result}</strong>
-            </article>
-          ))}
-        </div>
       </section>
 
-      <section className="section educationSection" id="about">
-        <div className="educationCopy">
-          <p className="sectionLabel">Education & leadership</p>
-          <h2>Learning deeply.<br /><em>Leading widely.</em></h2>
-          <p>
-            I’m currently pursuing my MBA at Ivey Business School, supported by the Donald K. Johnson MBA Scholarship and the Richard Ivey MBA Excellence Award.
-          </p>
-        </div>
-        <div className="educationCards">
-          <article>
-            <span>2026 — 2027</span>
-            <h3>Ivey Business School</h3>
-            <p>Master of Business Administration</p>
-            <small>Western University · London, Canada</small>
-          </article>
-          <article>
-            <span>2017 — 2021</span>
-            <h3>JECRC</h3>
-            <p>B.Tech, Information Technology</p>
-            <small>Jaipur, India</small>
-          </article>
-          <article className="leadershipCard">
-            <span>Community impact</span>
-            <h3>10,000+ trees planted</h3>
-            <p>Led a student social-impact club organizing environmental and fundraising initiatives across Jaipur.</p>
-          </article>
-        </div>
+      <section className="impact" id="impact">
+        <div className="impactCopy reveal"><p className="label">Beyond the job</p><h2>Growth should leave<br /><em>something good behind.</em></h2></div>
+        <a className="impactCard reveal" href="https://www.instagram.com/sochgroup/" target="_blank" rel="noreferrer">
+          <span>SOCH · Jaipur</span><strong>10,000+</strong><h3>trees planted</h3><p>Led a student social-impact group organizing environmental and fundraising initiatives.</p><b>See the work on Instagram ↗</b>
+        </a>
       </section>
 
       <section className="closing">
-        <p className="sectionLabel">Now exploring</p>
-        <h2>Ambitious problems.<br /><em>Meaningful growth.</em></h2>
-        <p>I’m interested in strategy, product, and growth opportunities where sharp thinking meets hands-on execution.</p>
-        <a className="button lightButton" href="mailto:c.mba2027@ivey.ca">Start a conversation <span>↗</span></a>
+        <p className="label">What’s next?</p><h2>Let’s make something<br /><em>worth talking about.</em></h2>
+        <p>Strategy, product or growth — especially when the problem is ambitious and the path is still unclear.</p>
+        <a className="button light" href="mailto:c.mba2027@ivey.ca">Start a conversation <span>↗</span></a>
       </section>
 
-      <footer>
-        <a className="monogram footerMark" href="#top">C<span>.</span></a>
-        <p>Strategy · Growth · Product</p>
-        <div>
-          <a href="mailto:c.mba2027@ivey.ca">Email</a>
-          <a href="https://www.linkedin.com/in/chayan-d-269b48176" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        </div>
-        <small>© 2026 Chayan</small>
-      </footer>
+      <footer><a className="mark" href="#top">CD</a><p>Chayan D. · Ivey MBA · London, Canada</p><div><a href="mailto:c.mba2027@ivey.ca">Email</a><a href="https://www.linkedin.com/in/chayan-d-269b48176/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><small>© 2026</small></footer>
     </main>
   );
 }
