@@ -1,9 +1,34 @@
-const chapters = [
-  { year: "2013", title: "Words won early", copy: "East Zone Winner at the HDFC Life Spell Bee — India Spells 2013." },
-  { year: "2021", title: "Built the technical base", copy: "Started in software engineering, learning how digital products actually get made." },
-  { year: "2022–24", title: "Found growth", copy: "Moved into SEO, copywriting and enterprise GTM at GeekyAnts — and grew qualified pipeline by 200%." },
-  { year: "Sep 2025", title: "Launched a product", copy: "Helped take Collect from positioning and pricing to market at Jodo." },
-  { year: "2026", title: "The next chapter", copy: "MBA candidate at Ivey, bringing product, growth and storytelling into one toolkit." },
+const milestones = [
+  {
+    period: "2013", icon: "ABC", type: "Achievement", title: "Words won early",
+    company: "HDFC Life Spell Bee", copy: "East Zone Winner at India Spells 2013 — an early obsession with language, ideas and competition.",
+    stats: ["East Zone Winner"], skills: ["Wordplay", "Communication", "Competition"],
+  },
+  {
+    period: "2017–2021", icon: "IT", type: "Education", title: "B.Tech, Information Technology",
+    company: "JECRC · Jaipur", copy: "Built the technical foundation for understanding how products, systems and engineering teams work.",
+    stats: ["4-year degree"], skills: ["Python", "SQL", "Web development"],
+  },
+  {
+    period: "Sep 2021–Jul 2022", icon: "</>", type: "Engineering", title: "Software Engineer",
+    company: "LTIMindtree", copy: "Built enterprise web applications and backend systems for a large US client in Agile teams.",
+    stats: ["US enterprise client"], skills: ["AEM", "Linux shell", "Azure", "Agile"],
+  },
+  {
+    period: "Aug 2022–Nov 2024", icon: "↗", type: "Growth", title: "Growth & Marketing Specialist",
+    company: "GeekyAnts", copy: "Progressed from technical content into SEO, demand generation and enterprise GTM in two years.",
+    stats: ["200% pipeline growth", "15% lower CAC", "10+ US wins", "100+ articles"], skills: ["SEO", "Demand generation", "Enterprise GTM", "Google Ads"],
+  },
+  {
+    period: "Feb 2025–Feb 2026", icon: "▶", type: "Product & strategy", title: "Product, Strategy & Marketing Manager",
+    company: "Jodo", copy: "Built acquisition channels, launched a payments product and validated an international expansion model.",
+    stats: ["CAD 2.2M → 3.9M", "30% → 98% collection", "50K+ launch downloads", "20 SG opportunities"], skills: ["Product strategy", "Pricing", "GTM", "CleverTap"],
+  },
+  {
+    period: "2026–2027", icon: "MBA", type: "Next chapter", title: "MBA Candidate",
+    company: "Ivey Business School", copy: "Sharpening the strategy, leadership and decision-making skills behind the next stage of the journey.",
+    stats: ["2 merit awards"], skills: ["Strategy", "Leadership", "Case method"],
+  },
 ];
 
 const articles = [
@@ -54,17 +79,28 @@ export default function Home() {
 
       <section className="section story" id="story">
         <div className="sectionIntro reveal">
-          <p className="label">The story so far</p>
-          <h2>Not a straight line.<br /><em>A useful one.</em></h2>
-          <p>Each chapter added a new way to solve problems: code, customers, words, markets and teams.</p>
+          <p className="label">The road so far</p>
+          <h2>From words to code<br />to <em>commercial growth.</em></h2>
+          <p>One continuous journey across engineering, content, GTM, product and strategy. Hover to pause or scroll sideways to explore.</p>
         </div>
-        <div className="chapterList">
-          {chapters.map((chapter, index) => (
-            <article className="chapter reveal" key={chapter.year}>
-              <span className="chapterNumber">0{index + 1}</span><strong>{chapter.year}</strong>
-              <div><h3>{chapter.title}</h3><p>{chapter.copy}</p></div>
-            </article>
-          ))}
+        <div className="roadmap reveal" aria-label="Career roadmap from 2013 to 2027">
+          <div className="roadmapHeader"><span>2013</span><i /><b>Today</b></div>
+          <div className="roadmapViewport" tabIndex={0} aria-label="Scrollable career milestones">
+            <div className="roadmapTrack">
+              {milestones.map((milestone, index) => (
+                <article className="milestone" key={milestone.period}>
+                  <span className="roadNode"><i>{milestone.icon}</i><b>0{index + 1}</b></span>
+                  <div className="milestoneCard">
+                    <div className="milestoneMeta"><span>{milestone.type}</span><time>{milestone.period}</time></div>
+                    <h3>{milestone.title}</h3><h4>{milestone.company}</h4><p>{milestone.copy}</p>
+                    <div className="roadStats">{milestone.stats.map((stat) => <strong key={stat}>{stat}</strong>)}</div>
+                    <div className="roadSkills">{milestone.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="roadmapHint"><span>← Drag or scroll →</span><b>2013 · 2017 · 2021 · 2022 · 2025 · 2026</b></div>
         </div>
       </section>
 

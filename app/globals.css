@@ -56,13 +56,33 @@ h1 em,h2 em { color:var(--sky); font-family:var(--font-serif),Georgia,serif; fon
 .sectionIntro.compact .label { grid-column:auto; }
 .sectionIntro.compact h2 { max-width:950px; }
 .story { background:var(--ice); }
-.chapterList { max-width:1420px; margin:auto; border-top:1px solid var(--line); }
-.chapter { display:grid; grid-template-columns:70px 150px 1fr; align-items:center; gap:2rem; padding:2.2rem 0; border-bottom:1px solid var(--line); transition:padding .25s ease,background .25s ease; }
-.chapter:hover { padding-left:1.2rem; background:rgba(255,255,255,.5); }
-.chapterNumber { font-family:var(--font-serif); color:var(--blue); font-size:1.25rem; }
-.chapter>strong { font-size:.75rem; letter-spacing:.08em; color:var(--muted); }
-.chapter h3 { font-family:var(--font-serif); font-size:clamp(1.8rem,3vw,2.8rem); font-weight:400; margin:0; }
-.chapter p { margin:.35rem 0 0; color:var(--muted); }
+.roadmap { max-width:1420px; margin:auto; border-radius:30px; background:var(--navy); color:white; padding:2rem 0 1.2rem; overflow:hidden; box-shadow:0 30px 70px rgba(6,26,53,.18); }
+.roadmapHeader { padding:0 2.4rem 1.4rem; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; color:var(--sky); font-size:.66rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.roadmapHeader i { height:1px; background:linear-gradient(90deg,var(--sky),rgba(139,200,255,.15)); }
+.roadmapHeader b { color:white; }
+.roadmapViewport { overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity; scrollbar-width:none; padding:1rem 0 1.2rem; }
+.roadmapViewport::-webkit-scrollbar { display:none; }
+.roadmapViewport:focus-visible { outline:2px solid var(--sky); outline-offset:-4px; }
+.roadmapTrack { width:max-content; display:flex; gap:1.2rem; padding:0 2.4rem; position:relative; }
+.roadmapTrack::before { content:""; position:absolute; left:2.4rem; right:2.4rem; top:42px; height:2px; background:linear-gradient(90deg,var(--sky),var(--blue) 76%,rgba(139,200,255,.2)); }
+.milestone { width:min(390px,80vw); flex:0 0 auto; scroll-snap-align:start; position:relative; }
+.roadNode { height:84px; display:flex; align-items:flex-start; justify-content:space-between; position:relative; z-index:2; }
+.roadNode>i { width:84px; height:84px; border-radius:50%; display:grid; place-items:center; background:var(--sky); color:var(--navy); border:8px solid var(--navy); font-style:normal; font-size:.72rem; font-weight:900; letter-spacing:-.03em; box-shadow:0 0 0 1px rgba(139,200,255,.45); transition:transform .3s ease,background .3s ease; }
+.milestone:hover .roadNode>i { transform:scale(1.1) rotate(-8deg); background:white; }
+.roadNode>b { margin-top:20px; color:rgba(255,255,255,.32); font-family:var(--font-serif); font-size:1.25rem; }
+.milestoneCard { min-height:465px; margin-top:1rem; padding:2rem; border-radius:22px; background:white; color:var(--ink); display:flex; flex-direction:column; transition:transform .3s ease,box-shadow .3s ease; }
+.milestone:hover .milestoneCard { transform:translateY(-7px); box-shadow:0 24px 50px rgba(0,0,0,.25); }
+.milestoneMeta { display:flex; justify-content:space-between; gap:1rem; color:var(--blue); font-size:.62rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+.milestoneMeta time { color:var(--muted); }
+.milestoneCard h3 { font-family:var(--font-serif); font-weight:400; font-size:2rem; line-height:1.05; margin:2rem 0 .4rem; }
+.milestoneCard h4 { margin:0; color:var(--blue); font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; }
+.milestoneCard>p { color:var(--muted); font-size:.9rem; margin:1.2rem 0; }
+.roadStats { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:auto; }
+.roadStats strong { background:var(--navy); color:white; border-radius:8px; padding:.55rem .65rem; font-size:.66rem; letter-spacing:.02em; }
+.roadSkills { display:flex; flex-wrap:wrap; gap:.45rem; padding-top:1rem; margin-top:1rem; border-top:1px solid var(--line); }
+.roadSkills span { border:1px solid rgba(37,99,169,.24); color:var(--blue); border-radius:999px; padding:.35rem .55rem; font-size:.6rem; font-weight:700; }
+.roadmapHint { display:flex; justify-content:space-between; gap:2rem; padding:1.2rem 2.4rem 0; border-top:1px solid rgba(255,255,255,.12); color:#9fb5ce; font-size:.6rem; text-transform:uppercase; letter-spacing:.1em; }
+.roadmapHint b { color:var(--sky); }
 
 .work { background:white; }
 .feature { max-width:1420px; margin:0 auto 2rem; }
@@ -161,7 +181,7 @@ footer>div { display:flex; gap:1.5rem; font-size:.75rem; }
   .portraitWrap { width:75vw; } .photoNote { right:-5%; }
   .heroActions { align-items:flex-start; flex-direction:column; gap:1.3rem; }
   .section { padding:6.5rem 6vw; } h2 { font-size:3.25rem; }
-  .chapter { grid-template-columns:45px 1fr; gap:1rem; } .chapter>strong { grid-column:2; grid-row:1; } .chapter>div { grid-column:2; }
+  .roadmap { border-radius:20px; } .roadmapHeader,.roadmapTrack { padding-left:1.2rem; padding-right:1.2rem; } .roadmapHint { padding-left:1.2rem; padding-right:1.2rem; } .roadmapHint b { display:none; }
   .featureProduct,.websiteFeature { border-radius:20px; padding:2rem; } .miniProof { flex-direction:column; gap:1rem; } .websiteVisual { min-height:320px; }
   .films { grid-template-columns:1fr; } .filmsTitle { display:block; } .film { min-height:440px; } .filmMedia { min-height:280px; }
   .bee { min-height:670px; } .articleGrid { grid-template-columns:1fr; } .article { min-height:460px; } .articleMedia { height:240px; }
@@ -175,6 +195,10 @@ footer>div { display:flex; gap:1.5rem; font-size:.75rem; }
   .marquee { animation:marquee 24s linear infinite; }
   .letters span { animation:letterFloat 7s ease-in-out infinite alternate; }
   .letters span:nth-child(2n) { animation-delay:-2s; }
+  .roadNode>i { animation:nodePulse 3.6s ease-in-out infinite; }
+  .milestone:nth-child(2n) .roadNode>i { animation-delay:-1.8s; }
+  .roadmapTrack { animation:roadTicker 42s ease-in-out infinite alternate; }
+  .roadmap:hover .roadmapTrack,.roadmap:focus-within .roadmapTrack { animation-play-state:paused; }
   .badgeSeo { animation:floatBadge 4.5s ease-in-out infinite; } .badgeCopy { animation:floatBadge 5s ease-in-out -2s infinite; }
   .impactIcon { animation:leafFloat 5s ease-in-out infinite alternate; }
   @supports (animation-timeline:view()) { .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 8% cover 27%; } .hero .reveal { animation:heroRise .8s ease both; } }
@@ -186,5 +210,7 @@ footer>div { display:flex; gap:1.5rem; font-size:.75rem; }
   @keyframes letterFloat { to { transform:translateY(-6%); } }
   @keyframes floatBadge { 0%,100% { translate:0 0; } 50% { translate:0 -10px; } }
   @keyframes leafFloat { to { transform:rotate(2deg) translateY(12px); } }
+  @keyframes nodePulse { 0%,100% { box-shadow:0 0 0 1px rgba(139,200,255,.45),0 0 0 0 rgba(139,200,255,.2); } 50% { box-shadow:0 0 0 1px rgba(139,200,255,.7),0 0 0 12px rgba(139,200,255,0); } }
+  @keyframes roadTicker { from { transform:translateX(0); } to { transform:translateX(calc(-100% + min(100vw, 1420px) - 4.8rem)); } }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
