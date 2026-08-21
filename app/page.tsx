@@ -59,10 +59,19 @@ export default function Home() {
             <a className="textLink" href="/Chayan_Resume.pdf" target="_blank">Résumé ↗</a>
           </div>
         </div>
-        <div className="portraitWrap reveal">
+        <div className="heroStage reveal" aria-label="Career highlights">
+          <div className="stageGrid" aria-hidden="true" />
           <div className="orbit orbitOne" /><div className="orbit orbitTwo" />
-          <img src="/chayan-profile.jpg" alt="Chayan D." />
-          <p className="photoNote">From engineer<br />to growth builder</p>
+          <div className="portraitWrap">
+            <img src="/chayan-profile.jpg" alt="Chayan D." />
+            <span className="portraitLabel">Ivey MBA · 2027</span>
+          </div>
+          <div className="heroMetric metricPipeline"><strong>200%</strong><span>Pipeline growth</span></div>
+          <div className="heroMetric metricLaunch"><strong>100K+</strong><span>Collect downloads</span></div>
+          <div className="heroMetric metricRevenue"><strong>CAD 3.9M</strong><span>Revenue scale</span></div>
+          <div className="heroFloatTag tagBuild">BUILD</div>
+          <div className="heroFloatTag tagGrow">GROW</div>
+          <p className="photoNote">Engineer → storyteller<br />→ growth builder</p>
         </div>
       </section>
 
@@ -99,6 +108,7 @@ export default function Home() {
                   <div className="roadStats">{milestone.stats.map((stat) => <strong key={stat}>{stat}</strong>)}</div>
                   <div className="roadSkills">{milestone.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
                 </div>
+                <span className="roadPin" aria-hidden="true"><i /></span>
               </article>
             ))}
           </div>
