@@ -3,7 +3,7 @@
 // Run with: pnpm run export   (builds first, then writes site/)
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 
-const SITE_URL = process.env.SITE_URL ?? "https://chayan-portfolio.vercel.app";
+const SITE_URL = process.env.SITE_URL ?? "https://chayan-portfolio-lovat.vercel.app";
 const root = new URL("../", import.meta.url);
 const out = new URL("site/", root);
 
