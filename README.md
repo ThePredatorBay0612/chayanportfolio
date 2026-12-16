@@ -15,4 +15,4 @@ pnpm run export   # rebuild the ready-made files in site/ (run before every comm
 
 ## Hosting
 
-The live site is the plain files in `site/`. Vercel (`vercel.json`) and Netlify (`netlify.toml`) are set up to serve that folder with no build step. After any change, run `pnpm run export`, commit and push to `main`; the host updates automatically. Set `SITE_URL` when exporting if the address changes, so link previews point to the right place.
+The live site is the plain files in `site/`. Vercel (`vercel.json`) and Netlify (`netlify.toml`) are set up to serve that folder with no build step. After any change, run `pnpm run export`, commit and push to `main`; the host updates automatically. Live at https://www.justchayan.com (justchayan.com redirects there). Set `SITE_URL` when exporting if the address changes, so link previews point to the right place.

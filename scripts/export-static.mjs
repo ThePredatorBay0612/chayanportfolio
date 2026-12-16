@@ -4,7 +4,7 @@
 // It renders "/" and every page linked from it under /work/.
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 
-const SITE_URL = process.env.SITE_URL ?? "https://chayan-portfolio-lovat.vercel.app";
+const SITE_URL = process.env.SITE_URL ?? "https://www.justchayan.com";
 const root = new URL("../", import.meta.url);
 const out = new URL("site/", root);
 const host = new URL(SITE_URL).host;
