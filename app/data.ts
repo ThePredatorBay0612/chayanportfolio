@@ -250,7 +250,7 @@ export const notes: Note[] = [
 // Career timeline, shown as logo cards.
 export const clubs: { when: string; org: string; logo?: string; dark?: boolean; role: string; about: string; line: string }[] = [
   { when: "2017 – 2021", org: "JECRC Foundation", logo: "/atlas/logos/jecrc.png", role: "B.Tech, Information Technology", about: "Jaipur", line: "Emcee, volunteer coordinator, founder of a daily called Edifier, paid writing gigs." },
-  { when: "2021 – 2022", org: "L&T Infotech", role: "Software Engineer", about: "Now LTM, an L&T Group company", line: "Supported systems across 80 locations for India's Ministry of Corporate Affairs." },
+  { when: "2021 – 2022", org: "L&T Infotech", logo: "/atlas/logos/lnt.png", role: "Software Engineer", about: "Now LTM, an L&T Group company", line: "Supported systems across 80 locations for India's Ministry of Corporate Affairs." },
   { when: "2022 – 2024", org: "GeekyAnts", logo: "/atlas/logos/geekyants-on-dark.png", dark: true, role: "Content writer to growth and new business", about: "1,000+ products shipped. Clutch Champion 2025", line: "Campaigns that contributed to a 200% increase in qualified pipeline and 15% lower CAC." },
   { when: "2025 – 2026", org: "JODO", logo: "/atlas/logos/jodo.svg", role: "Product & Marketing Manager", about: "Used by 3,000+ institutes. Backed by Tiger Global", line: "Collect's go-to-market, a new country, and a marketing and growth team to manage." },
   { when: "2026 – 2027", org: "Ivey Business School", logo: "/atlas/logos/ivey.svg", role: "MBA candidate", about: "#1 MBA program in Canada, FT Global MBA 2026", line: "3.7 GPA, two scholarships, and a startup: Social Rep." },
@@ -265,6 +265,7 @@ export const logoWall: { src: string; alt: string; group: "Worked and studied" |
   { src: "/atlas/logos/cma.png", alt: "Canadian Marketing Association", group: "Worked and studied", dark: true },
   { src: "/atlas/logos/socialrep-light.png", alt: "Social Rep", group: "Worked and studied" },
   { src: "/atlas/logos/jecrc.png", alt: "JECRC Foundation", group: "Worked and studied" },
+  { src: "/atlas/logos/lnt.png", alt: "L&T Group", group: "Worked and studied" },
   { src: "/atlas/logos/hero.png", alt: "Hero MotoCorp", group: "Clients I helped win" },
   { src: "/atlas/logos/olivegarden.png", alt: "Olive Garden", group: "Clients I helped win" },
   { src: "/atlas/logos/chipotle.png", alt: "Chipotle", group: "Clients I helped win" },

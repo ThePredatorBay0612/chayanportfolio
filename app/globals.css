@@ -242,7 +242,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .bits{display:grid;gap:0}
 .bits div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #2c3944}
 .bits b{font-family:var(--serif);font-weight:500;font-size:22px;color:#ffc24b}
-@media(max-width:520px){.bits div{grid-template-columns:1fr;gap:4px}}
+.bits .spell{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.bits .spell img{width:96px;background:#fff;border-radius:12px;padding:8px;transform:rotate(-4deg);transition:transform .3s}
+.bits .spell:hover img{transform:rotate(0) scale(1.05)}
+.bits .spell span{display:grid;gap:4px}
+@media(max-width:520px){.bits div{grid-template-columns:1fr;gap:4px}.bits .spell{grid-template-columns:auto minmax(0,1fr);gap:16px}}
 
 /* kit list */
 .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}

@@ -217,7 +217,7 @@ export default function Atlas() {
             {tweets.map((t) => <a key={t.text} className="tweet" href={twitter} target="_blank" rel="noreferrer"><b>{t.text}</b><span>{t.context}</span><em>{t.when}</em></a>)}
           </div>
           <div className="bits">
-            <div className="rv"><b>East Zone winner</b><span>India Spells 2013, the HDFC Life Spell Bee.</span></div>
+            <div className="rv spell"><img src="/atlas/logos/spellbee.png" alt="HDFC Life Spell Bee, India Spells 2013" loading="lazy" /><span><b>East Zone winner</b>India Spells 2013, the HDFC Life Spell Bee. Words were my first obsession.</span></div>
             <div className="rv"><b>100 to 500</b><span>people per crowd I&apos;ve emceed for. Zero boos.</span></div>
             <div className="rv"><b>Edifier</b><span>The daily I started in college.</span></div>
             <div className="rv"><b>4 years</b><span>volunteer coordinator at SOCH: blood donation camps, plantation drives, classes for children. Growth consultant for Art of Active Aging.</span></div>
