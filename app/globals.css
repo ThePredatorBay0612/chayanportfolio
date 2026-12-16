@@ -265,6 +265,24 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 .red .btn:hover{background:#fff;color:#a3160f;border-color:#fff}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
 
+/* redrawn funnel diagram */
+.fd{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:18px 14px 14px}
+.fd svg{width:100%;height:auto;display:block;overflow:visible}
+.fd text{text-anchor:middle;font-family:var(--font-sans),sans-serif;fill:var(--ink)}
+.fd-pill rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5}
+.fd-pill text{font-size:14px;font-weight:600}
+.fd-box rect{fill:var(--bg);stroke:var(--c);stroke-width:2}
+.fd-box .fd-t{font-size:16px;font-weight:700;fill:var(--c)}
+.fd-box .fd-s{font-size:12.5px;fill:var(--mute)}
+.fd-box.ink{--c:var(--ink)}.fd-box.orange{--c:var(--t-sales)}.fd-box.green{--c:var(--t-growth)}.fd-box.pink{--c:var(--t-marketing)}.fd-box.blue{--c:var(--t-strategy)}
+.fd-box.ink rect{fill:var(--ink)}.fd-box.ink .fd-t{fill:var(--bg)}.fd-box.ink .fd-s{fill:color-mix(in srgb,var(--bg) 75%,transparent)}
+.fd-flow{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 6;animation:fdflow 1.2s linear infinite}
+.fd-flow.loop{stroke:var(--t-marketing)}
+.fd-flow.soft{stroke:var(--mute);opacity:.6}
+.fd-head{fill:var(--red)}
+.fd-l{font-size:12px;font-weight:700;fill:var(--mute)!important}
+@keyframes fdflow{to{stroke-dashoffset:-24}}
+
 /* expedition page */
 .expHead{padding-top:clamp(28px,4vw,56px)}
 .expHead .wrap{padding:0 max(5vw,16px) 28px;max-width:calc(1240px + 10vw)}

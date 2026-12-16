@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import WorldMap from "../../WorldMap";
 import YouTube from "../../YouTube";
+import FunnelDiagram from "../../FunnelDiagram";
 import { Footer, Nav } from "../../Chrome";
 import { expeditions, territories } from "../../data";
 
@@ -53,6 +54,7 @@ export default async function Expedition({ params }: Props) {
               {e.links && <div className="row">{e.links.map(([u, t]) => <a key={u} className="btn" href={u} target="_blank" rel="noreferrer">{t} ↗</a>)}</div>}
             </div>
             <aside className="media">
+              {e.diagram === "funnel" && <FunnelDiagram />}
               {e.video && (
                 <figure className="phone">
                   <video src={e.video.src} poster={e.video.poster} autoPlay muted loop playsInline preload="metadata" aria-label={e.video.caption} />

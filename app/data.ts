@@ -51,6 +51,8 @@ export type Expedition = {
   /** Card poster: a photo, or a colour field with the headline number. */
   cover?: string;
   brand?: string;
+  /** A redrawn diagram shown beside the story. */
+  diagram?: "funnel";
   tone: string;
 };
 
@@ -172,7 +174,7 @@ export const expeditions: Expedition[] = [
     ],
   },
   {
-    slug: "one-funnel", name: "One funnel", brand: "/atlas/logos/jodo.svg", tone: "#ff7a3d",
+    slug: "one-funnel", name: "One funnel", diagram: "funnel", brand: "/atlas/logos/jodo.svg", tone: "#ff7a3d",
     title: "One set of numbers for sales and marketing",
     meta: "JODO · CRM, automation and analytics", year: "2025",
     where: ["bangalore"], hats: ["growth", "marketing", "product"],
