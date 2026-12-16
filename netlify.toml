@@ -1,0 +1,4 @@
+# Serve the ready-made files in site/. Nothing is built on Netlify.
+[build]
+  publish = "site"
+  command = ""

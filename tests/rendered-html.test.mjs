@@ -32,3 +32,13 @@ test("follows the claim rules", async () => {
   }
   await assert.rejects(access(new URL("../public/Chayan_Resume.pdf", import.meta.url)));
 });
+
+test("static export in site/ is up to date", async () => {
+  const { readFile, readdir } = await import("node:fs/promises");
+  const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  assert.match(html, /What role are you hiring for\?/);
+  // Every script the build produced must be in site/, or the live page breaks.
+  const built = (await readdir(new URL("../dist/client/assets/", import.meta.url))).filter((f) => f.endsWith(".js"));
+  const exported = await readdir(new URL("../site/assets/", import.meta.url));
+  for (const f of built) assert.ok(exported.includes(f), `site/ is stale, run pnpm run export (missing ${f})`);
+});
