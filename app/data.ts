@@ -48,11 +48,15 @@ export type Expedition = {
   images?: { src: string; alt: string; caption: string }[];
   logos?: { src: string; alt: string }[];
   links?: [string, string][];
+  /** Card poster: a photo, or a colour field with the headline number. */
+  cover?: string;
+  brand?: string;
+  tone: string;
 };
 
 export const expeditions: Expedition[] = [
   {
-    slug: "social-rep", name: "Social Rep", featured: true,
+    slug: "social-rep", name: "Social Rep", featured: true, cover: "/atlas/socialrep-poster.jpg", brand: "/atlas/logos/socialrep-light.png", tone: "#3a1240",
     title: "Out of the group chat, into a good night",
     meta: "Ivey New Venture Project · Co-founder, product", year: "2026",
     where: ["london", "dublin", "bangalore"], hats: ["product", "strategy", "marketing"],
@@ -68,7 +72,7 @@ export const expeditions: Expedition[] = [
     links: [["https://social-rep.com", "Try Social Rep"]],
   },
   {
-    slug: "singapore", name: "Singapore", featured: true,
+    slug: "singapore", name: "Singapore", featured: true, brand: "/atlas/logos/jodo.svg", tone: "#d7261e",
     title: "Opening a new country from one side comment",
     meta: "JODO · Market entry", year: "2025",
     where: ["bangalore", "singapore"], hats: ["strategy", "sales", "growth"],
@@ -85,7 +89,7 @@ export const expeditions: Expedition[] = [
     lesson: "Opportunities often show up first as complaints. Discovery before pitching turns them into revenue.",
   },
   {
-    slug: "collect", name: "Collect", featured: true,
+    slug: "collect", name: "Collect", featured: true, brand: "/atlas/logos/collect.svg", tone: "#2f55d4",
     title: "Taking a payments app to 1,500+ merchants",
     meta: "JODO · Product marketing and go-to-market", year: "2025",
     where: ["bangalore"], hats: ["product", "marketing", "growth"],
@@ -102,7 +106,7 @@ export const expeditions: Expedition[] = [
     links: [["https://play.google.com/store/apps/details?id=in.jodo.collect.collect&hl=en_IN", "See Collect on Google Play"]],
   },
   {
-    slug: "jodo-voice", name: "JODO's voice", featured: true,
+    slug: "jodo-voice", name: "JODO's voice", featured: true, cover: "/atlas/yt-flex-emi.jpg", brand: "/atlas/logos/jodo.svg", tone: "#f5b301",
     title: "The website, the blog, the films and the booth",
     meta: "JODO · Brand, content and campaigns", year: "2025",
     where: ["bangalore", "delhi"], hats: ["marketing", "product"],
@@ -124,7 +128,7 @@ export const expeditions: Expedition[] = [
     links: [["https://www.jodo.in/", "Read jodo.in"], ["https://www.jodo.in/blog/", "The JODO blog"], ["https://lnkd.in/p/gnu8ZjUS", "Watch the ad on LinkedIn"]],
   },
   {
-    slug: "enterprise-wins", name: "Enterprise wins",
+    slug: "enterprise-wins", name: "Enterprise wins", tone: "#0f6e6e",
     title: "Getting big brands to say yes",
     meta: "GeekyAnts · Account-based marketing and outbound", year: "2023",
     where: ["bangalore", "mumbai", "usa"], hats: ["sales", "marketing", "strategy"],
@@ -145,7 +149,7 @@ export const expeditions: Expedition[] = [
     ],
   },
   {
-    slug: "content-engine", name: "Content engine",
+    slug: "content-engine", name: "Content engine", cover: "/atlas/thumbs/flutter-chatgpt.jpg", brand: "/atlas/logos/geekyants-on-dark.png", tone: "#c8102e",
     title: "One article, 100+ sales-qualified leads",
     meta: "GeekyAnts · Content, SEO and thought leadership", year: "2023",
     where: ["bangalore"], hats: ["marketing", "growth", "product"],
@@ -168,7 +172,7 @@ export const expeditions: Expedition[] = [
     ],
   },
   {
-    slug: "one-funnel", name: "One funnel",
+    slug: "one-funnel", name: "One funnel", brand: "/atlas/logos/jodo.svg", tone: "#ff7a3d",
     title: "One set of numbers for sales and marketing",
     meta: "JODO · CRM, automation and analytics", year: "2025",
     where: ["bangalore"], hats: ["growth", "marketing", "product"],
@@ -183,7 +187,7 @@ export const expeditions: Expedition[] = [
     result: "Clearer ownership across marketing, sales and business development, faster follow-up, and one set of numbers, without my having formal authority over either team.",
   },
   {
-    slug: "endlink", name: "Endlink",
+    slug: "endlink", name: "Endlink", brand: "/atlas/logos/geekyants-on-dark.png", tone: "#1b8a6b",
     title: "Growing a software client into a marketing client",
     meta: "GeekyAnts · Account expansion", year: "2024",
     where: ["bangalore", "usa"], hats: ["sales", "marketing"],
@@ -197,7 +201,7 @@ export const expeditions: Expedition[] = [
     result: "Turned an existing software client into a new digital marketing engagement that brought in new business.",
   },
   {
-    slug: "kyc", name: "KYC fix",
+    slug: "kyc", name: "KYC fix", brand: "/atlas/logos/jodo.svg", tone: "#6b4de6",
     title: "Removing a five-hour onboarding delay",
     meta: "JODO · Product", year: "2025",
     where: ["bangalore"], hats: ["product", "strategy"],
@@ -206,34 +210,6 @@ export const expeditions: Expedition[] = [
     did: ["Took the merchant feedback to engineering.", "Redesigned the manual KYC process.", "Gathered requirements for an in-app interface."],
     result: "Removed an approximately five-hour onboarding and processing delay, making it easier for merchants to start using the product.",
   },
-];
-
-export const credentials = [
-  { name: "JODO", logo: "/atlas/logos/jodo.svg", line: "Fintech for education payments, used by 3,000+ institutes.", backers: [
-    { src: "/atlas/logos/tigerglobal.png", alt: "Tiger Global" },
-    { src: "/atlas/logos/elevation.png", alt: "Elevation" },
-    { src: "/atlas/logos/z47.svg", alt: "Z47" },
-  ] },
-  { name: "GeekyAnts", logo: "/atlas/logos/geekyants-on-dark.png", dark: true, line: "20+ years, 1,000+ products shipped, 350+ engineers. Clutch Champion 2025.", partners: "Partners with AWS, Vercel, GitHub, Anthropic and OpenAI." },
-  { name: "LTM", line: "Formerly L&T Infotech and LTIMindtree. An L&T Group company." },
-  { name: "Ivey Business School", line: "Western University, London, Ontario. A case-method MBA." },
-];
-
-export const route = [
-  { when: "2017 – 2021", where: "Jaipur", what: "B.Tech in IT at JECRC. Emceed shows, coordinated volunteers, started a daily called Edifier, and took paid writing gigs at VSSS and The Voz Social." },
-  { when: "Sep 2021 – Jul 2022", where: "India", what: "Software Engineer at L&T Infotech. Supported systems across 80 locations for India's Ministry of Corporate Affairs." },
-  { when: "Aug 2022 – Nov 2024", where: "Bangalore", what: "GeekyAnts. Joined as a technical content writer, grew into growth marketing and new business.", points: [
-    "B2B campaigns that contributed to a 200% increase in qualified pipeline and 15% lower CAC across broader programs.",
-    "Service page copy that contributed to a 10% increase in website-generated sales.",
-    "Proposals, RFPs, pitch decks, creative briefs and BRDs.",
-  ] },
-  { when: "Feb 2025 – Feb 2026", where: "Bangalore", what: "Product & Marketing Manager at JODO. Owned product marketing and go-to-market for Collect, opened Singapore and managed the marketing and growth team.", points: [
-    "Hired team members and interns, mentored, set objectives and ran performance reviews.",
-    "Built the break-even financial model and prepared fundraising materials with the founders.",
-    "Used ChatGPT and Claude for answer engine optimization, with human review of everything published.",
-  ] },
-  { when: "2026 – 2027", where: "London, Ontario", what: "MBA candidate at Ivey Business School. Co-founded Social Rep." },
-  { when: "From Jan 2027", where: "Canada", what: "Incoming Growth Associate Intern at CMA." },
 ];
 
 export const faq = [
@@ -250,13 +226,51 @@ export const tweets = [
   { text: "Legend.", when: "May 2024", context: "To David de Gea, on FA Cup final day." },
 ];
 
-export const writing: [string, string, string][] = [
-  ["How Flutter and ChatGPT Will Change App Development", "Co-authored. 100+ SQLs and five client conversions.", "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development"],
-  ["5 Design System Myths and Misconceptions, Answered", "Reached the top of organic search.", "https://geekyants.com/en-ca/blog/5-design-system-mythsmisconceptions-answered"],
-  ["Case study: AWS to Azure migration for an AI hiring platform", "50% lower monthly infrastructure cost for the client.", "https://geekyants.com/case-studies/aws-to-azure-migration-ai-hiring-platform"],
-  ["Case study: Upgrading a public sector bank's mobile app", "Voice banking, a dynamic CMS and more stable UPI.", "https://geekyants.com/case-studies/ai-powered-mobile-app-upgrade-for-indian-public-sector-bank"],
-  ["Is Building a ChatGPT-Powered Application Smart or All Hype?", "The business case, honestly.", "https://geekyants.com/blog/is-building-a-chatgpt-powered-application-smart-or-all-hype"],
-  ["The Use of AI for Development and Debugging of React Native Apps", "What AI-generated code gets wrong.", "https://medium.com/geekyants-blog/the-use-of-ai-for-development-and-debugging-of-react-native-apps-ec0199db7513"],
+export type Note = { title: string; blurb: string; href: string; thumb: string; kind: "Blog" | "Case study" | "Video" | "Guide"; where: string };
+
+// Field notes. JODO posts were ghostwritten and carry other bylines on jodo.in.
+export const notes: Note[] = [
+  { kind: "Blog", where: "GeekyAnts", title: "How Flutter and ChatGPT Will Change App Development", blurb: "Co-authored. 100+ SQLs and five client conversions.", href: "https://geekyants.com/blog/how-flutter-and-chatgpt-will-change-app-development", thumb: "/atlas/thumbs/flutter-chatgpt.jpg" },
+  { kind: "Blog", where: "GeekyAnts", title: "5 Design System Myths and Misconceptions, Answered", blurb: "Reached the top of organic search.", href: "https://geekyants.com/en-ca/blog/5-design-system-mythsmisconceptions-answered", thumb: "/atlas/thumbs/design-system-myths.jpg" },
+  { kind: "Video", where: "JODO", title: "Why Jodo Flex is better than no-cost EMIs", blurb: "A product explainer I worked on.", href: "https://www.youtube.com/watch?v=f12BOI2uPzs", thumb: "/atlas/yt-flex-emi.jpg" },
+  { kind: "Case study", where: "GeekyAnts", title: "AWS to Azure migration for an AI hiring platform", blurb: "50% lower monthly infrastructure cost for the client.", href: "https://geekyants.com/case-studies/aws-to-azure-migration-ai-hiring-platform", thumb: "/atlas/thumbs/aws-azure.jpg" },
+  { kind: "Blog", where: "JODO", title: "The hidden crisis in Indian education", blurb: "How fee collection delays cripple institutions.", href: "https://www.jodo.in/blog/insight/the-hidden-crisis-in-india-education/", thumb: "/atlas/thumbs/jodo-hidden-crisis.jpg" },
+  { kind: "Guide", where: "GeekyAnts", title: "Future of Healthcare", blurb: "A 32-page industry guide, curated with designers.", href: "/work/content-engine", thumb: "/atlas/cover-healthcare.jpg" },
+  { kind: "Case study", where: "GeekyAnts", title: "Upgrading a public sector bank's mobile app", blurb: "Voice banking, a dynamic CMS and more stable UPI.", href: "https://geekyants.com/case-studies/ai-powered-mobile-app-upgrade-for-indian-public-sector-bank", thumb: "/atlas/thumbs/bank-app.jpg" },
+  { kind: "Video", where: "JODO", title: "Heard about Flex? (Telugu)", blurb: "Localized for a regional audience.", href: "https://www.youtube.com/watch?v=eZLn4KuiHEI", thumb: "/atlas/yt-flex-telugu.jpg" },
+  { kind: "Blog", where: "JODO", title: "Why skilling institutes are winning the student race", blurb: "Are degree colleges losing relevance?", href: "https://www.jodo.in/blog/insight/skilling-institutes-are-winning-the-student-race/", thumb: "/atlas/thumbs/jodo-skilling.jpg" },
+  { kind: "Blog", where: "GeekyAnts", title: "Is Building a ChatGPT-Powered Application Smart or All Hype?", blurb: "The business case, honestly.", href: "https://geekyants.com/blog/is-building-a-chatgpt-powered-application-smart-or-all-hype", thumb: "/atlas/thumbs/chatgpt-hype.jpg" },
+  { kind: "Blog", where: "JODO", title: "The revenue leak in every institute: ancillary fees", blurb: "Where schools quietly lose money.", href: "https://www.jodo.in/blog/insight/the-revenue-leak-in-every-institute/", thumb: "/atlas/thumbs/jodo-revenue-leak.jpg" },
+  { kind: "Guide", where: "GeekyAnts", title: "Tech strategies for multi-brand hospitality", blurb: "A 10-page whitepaper, curated with designers.", href: "/work/content-engine", thumb: "/atlas/cover-hospitality.jpg" },
+  { kind: "Blog", where: "JODO", title: "Solving college fee collection with Flex", blurb: "Product marketing for a payment plan.", href: "https://www.jodo.in/blog/insight/solving-college-fee-collection-with-flex/", thumb: "/atlas/thumbs/jodo-flex-college.jpg" },
+  { kind: "Blog", where: "JODO", title: "Meet JODO at DIDAC India 2025", blurb: "The show-floor invite.", href: "https://www.jodo.in/blog/insight/meet-jodo-at-didac/", thumb: "/atlas/thumbs/jodo-didac.jpg" },
+  { kind: "Blog", where: "GeekyAnts on Medium", title: "The Use of AI for Development and Debugging of React Native Apps", blurb: "What AI-generated code gets wrong.", href: "https://medium.com/geekyants-blog/the-use-of-ai-for-development-and-debugging-of-react-native-apps-ec0199db7513", thumb: "/atlas/thumbs/medium-rn-ai.jpg" },
+];
+
+// Career timeline, shown as logo cards.
+export const clubs: { when: string; org: string; logo?: string; dark?: boolean; role: string; about: string; line: string }[] = [
+  { when: "2017 – 2021", org: "JECRC Foundation", logo: "/atlas/logos/jecrc.png", role: "B.Tech, Information Technology", about: "Jaipur", line: "Emcee, volunteer coordinator, founder of a daily called Edifier, paid writing gigs." },
+  { when: "2021 – 2022", org: "L&T Infotech", role: "Software Engineer", about: "Now LTM, an L&T Group company", line: "Supported systems across 80 locations for India's Ministry of Corporate Affairs." },
+  { when: "2022 – 2024", org: "GeekyAnts", logo: "/atlas/logos/geekyants-on-dark.png", dark: true, role: "Content writer to growth and new business", about: "1,000+ products shipped. Clutch Champion 2025", line: "Campaigns that contributed to a 200% increase in qualified pipeline and 15% lower CAC." },
+  { when: "2025 – 2026", org: "JODO", logo: "/atlas/logos/jodo.svg", role: "Product & Marketing Manager", about: "Used by 3,000+ institutes. Backed by Tiger Global", line: "Collect's go-to-market, a new country, and a marketing and growth team to manage." },
+  { when: "2026 – 2027", org: "Ivey Business School", logo: "/atlas/logos/ivey.svg", role: "MBA candidate", about: "#1 MBA program in Canada, FT Global MBA 2026", line: "3.7 GPA, two scholarships, and a startup: Social Rep." },
+  { when: "From Jan 2027", org: "Canadian Marketing Association", logo: "/atlas/logos/cma.png", role: "Growth Associate Intern", about: "Toronto", line: "Next stop." },
+];
+
+// Logo wall.
+export const logoWall: { src: string; alt: string; group: "Worked and studied" | "Clients I helped win" | "JODO is backed by"; dark?: boolean }[] = [
+  { src: "/atlas/logos/jodo.svg", alt: "JODO", group: "Worked and studied" },
+  { src: "/atlas/logos/geekyants-on-dark.png", alt: "GeekyAnts", group: "Worked and studied", dark: true },
+  { src: "/atlas/logos/ivey.svg", alt: "Ivey Business School", group: "Worked and studied" },
+  { src: "/atlas/logos/cma.png", alt: "Canadian Marketing Association", group: "Worked and studied", dark: true },
+  { src: "/atlas/logos/socialrep-light.png", alt: "Social Rep", group: "Worked and studied" },
+  { src: "/atlas/logos/jecrc.png", alt: "JECRC Foundation", group: "Worked and studied" },
+  { src: "/atlas/logos/hero.png", alt: "Hero MotoCorp", group: "Clients I helped win" },
+  { src: "/atlas/logos/olivegarden.png", alt: "Olive Garden", group: "Clients I helped win" },
+  { src: "/atlas/logos/chipotle.png", alt: "Chipotle", group: "Clients I helped win" },
+  { src: "/atlas/logos/tigerglobal.png", alt: "Tiger Global", group: "JODO is backed by" },
+  { src: "/atlas/logos/elevation.png", alt: "Elevation Capital", group: "JODO is backed by" },
+  { src: "/atlas/logos/z47.svg", alt: "Z47", group: "JODO is backed by" },
 ];
 
 export const skills: [string, string, Lens[]][] = [

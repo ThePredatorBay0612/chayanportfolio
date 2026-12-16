@@ -31,7 +31,7 @@ export default async function Expedition({ params }: Props) {
             <p className="meta">{e.meta} · {e.year}</p>
             <h1>{e.name}</h1>
             <p className="lead big">{e.title}</p>
-            <div className="tags">{e.hats.map((h) => <a key={h} href={`/#for-${h}`}>{territories[h].name}</a>)}</div>
+            <div className="tags">{e.hats.map((h) => <a key={h} className={`t-${h}`} href={`/#for-${h}`}>{territories[h].name}</a>)}</div>
           </div>
           <WorldMap className="strip" label={`Map for ${e.name}`} top={20} height={340} pins={e.where.map((at) => ({ at }))} legs={legs} />
         </header>
