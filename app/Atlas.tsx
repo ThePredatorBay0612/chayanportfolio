@@ -125,7 +125,7 @@ export default function Atlas() {
           <div className="intro">
             <div className="hi">
               <span className="avatar"><img src="/chayan-profile.jpg" alt="Chayan smiling, in a blazer" width={400} height={400} /></span>
-              <div><p className="hello">Hi, I&apos;m just Chayan.</p><p className="tag">No surname, no filler. Ivey MBA &apos;27 · ex-JODO, GeekyAnts</p></div>
+              <div><p className="hello">Hi, I&apos;m Chayan.</p><p className="tag">No surname, no filler. Ivey MBA &apos;27 · ex-JODO, GeekyAnts</p></div>
             </div>
             <h1>I keep ending up in <em>new territory.</em></h1>
             <p className="lead">Engineer turned marketer turned product lead. 4+ years across go-to-market, product, growth and sales.</p>
