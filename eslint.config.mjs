@@ -12,7 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated static copy of the site.
+    "site/**",
+    "dist/**",
   ]),
+  {
+    // Plain links on purpose: the site is served as static files, one page per URL.
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
 ]);
 
 export default eslintConfig;

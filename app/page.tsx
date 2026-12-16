@@ -1,5 +1,5 @@
-import Portfolio from "./Portfolio";
+import Atlas from "./Atlas";
 
 export default function Home() {
-  return <Portfolio />;
+  return <Atlas />;
 }

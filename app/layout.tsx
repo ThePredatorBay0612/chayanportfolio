@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Libre_Caslon_Text } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Libre_Caslon_Text({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"] });
+const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], weight: ["500"], style: ["normal", "italic"] });
 
-const title = "Chayan D. | Go-to-market, product, growth and sales";
+const title = "Chayan D. | The Atlas: go-to-market, product, growth and sales";
 const description = "Ivey MBA candidate and former software engineer with 4+ years in fintech and B2B technology, across go-to-market, product, growth and sales.";
 
 export async function generateMetadata(): Promise<Metadata> {
