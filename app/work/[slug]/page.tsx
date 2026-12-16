@@ -12,7 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = expeditions.find((x) => x.slug === slug);
-  return e ? { title: `${e.name}: ${e.title} | Chayan D.`, description: e.result } : {};
+  return e ? { title: `${e.name}: ${e.title} | Chayan`, description: e.result } : {};
 }
 
 export default async function Expedition({ params }: Props) {

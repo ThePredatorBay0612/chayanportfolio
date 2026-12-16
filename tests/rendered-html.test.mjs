@@ -18,7 +18,7 @@ test("renders the portfolio page", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<title>Chayan D\. \| The Atlas: go-to-market, product, growth and sales<\/title>/);
+  assert.match(html, /<title>Chayan \| The Atlas: go-to-market, product, growth and sales<\/title>/);
   for (const text of ["What are you hiring for?", "I keep ending up in", "Field notes", "Canadian Marketing Association", "Opening a new country from one side comment", "Taking a payments app to 1,500+ merchants", "The route so far", "c.mba2027@ivey.ca"]) {
     assert.ok(html.includes(text), `missing: ${text}`);
   }
@@ -27,7 +27,7 @@ test("renders the portfolio page", async () => {
 test("follows the claim rules", async () => {
   const html = await (await render()).text();
   // Numbers removed because they are not in the master career record.
-  for (const banned of ["3.9M", "98%", "10+ US", "Chayan_Resume.pdf", "226) 977", "visa"]) {
+  for (const banned of ["3.9M", "98%", "10+ US", "Chayan_Resume.pdf", "226) 977", "visa", "Chayan D."]) {
     assert.ok(!html.includes(banned), `should not contain: ${banned}`);
   }
   assert.ok(!/\u2014/.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), "no em dashes in copy");

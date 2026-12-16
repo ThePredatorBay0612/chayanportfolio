@@ -1,4 +1,4 @@
-# Chayan D. portfolio
+# Chayan portfolio
 
 Personal portfolio site (vinext / React, deployable to Cloudflare Workers).
 
